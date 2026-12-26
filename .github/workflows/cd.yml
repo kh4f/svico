@@ -63,7 +63,9 @@ jobs:
           path: dist
           merge-multiple: true
 
-      - run: gh release create --title $TAG --draft $TAG dist/*.zip
+      - run: |
+          awk '/^## /{found++; next} found==1' CHANGELOG.md |
+            gh release create $TAG --title $TAG --draft --notes-file - dist/*.zip
         env:
           GH_TOKEN: ${{ github.token }}
 
