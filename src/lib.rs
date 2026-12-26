@@ -2,12 +2,16 @@ use std::{fs, path::Path};
 
 use resvg::{tiny_skia, usvg};
 
-/// Renders the SVG file to an ICO file containing PNG layers of the given sizes.
 pub fn convert(
     svg_path: impl AsRef<Path>,
     ico_path: impl AsRef<Path>,
     sizes: &[u32],
 ) -> anyhow::Result<()> {
+    anyhow::ensure!(!sizes.is_empty(), "at least one size must be provided");
+    if let Some(&size) = sizes.iter().find(|&&size| !(1..=256).contains(&size)) {
+        anyhow::bail!("size {size} is out of range 1..=256");
+    }
+
     let svg_path = svg_path.as_ref();
     let ico_path = ico_path.as_ref();
 
@@ -141,5 +145,29 @@ fn fmt_bytes(n: usize) -> String {
         format!("{n} B")
     } else {
         format!("{:.1} KiB", n as f32 / 1024.0)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::convert;
+
+    #[test]
+    fn rejects_empty_sizes() {
+        let err = convert("in.svg", "out.ico", &[]).unwrap_err();
+
+        assert_eq!(err.to_string(), "at least one size must be provided");
+    }
+
+    #[test]
+    fn rejects_out_of_range_sizes() {
+        for sizes in [&[0][..], &[257][..]] {
+            let err = convert("in.svg", "out.ico", sizes).unwrap_err();
+
+            assert_eq!(
+                err.to_string(),
+                format!("size {} is out of range 1..=256", sizes[0])
+            );
+        }
     }
 }

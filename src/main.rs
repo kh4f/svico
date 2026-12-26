@@ -55,10 +55,6 @@ fn main() -> anyhow::Result<()> {
         }
     }
 
-    if sizes.is_empty() || sizes.iter().any(|&s| s == 0 || s > 256) {
-        anyhow::bail!("sizes must be > 0 and < 257");
-    }
-
     let Some(svg_path) = svg_path else {
         eprintln!("{HELP}");
         anyhow::bail!("input SVG path is required");
