@@ -2,6 +2,15 @@ use std::{fs, path::Path};
 
 use resvg::{tiny_skia, usvg};
 
+/// Renders an SVG file to an ICO file containing PNG layers of the given sizes.
+///
+/// # Arguments
+///
+/// - `svg_path` - path to the source SVG file
+/// - `ico_path` - path of the output ICO file (missing parent directories are created;
+///   an existing file is overwritten)
+/// - `sizes` - square layer dimensions in pixels (must be non-empty, with every
+///   value in `1..=256`)
 pub fn convert(
     svg_path: impl AsRef<Path>,
     ico_path: impl AsRef<Path>,
