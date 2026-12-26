@@ -9,8 +9,6 @@ env:
 
 jobs:
   build:
-    env:
-      BIN_NAME: svico
     strategy:
       matrix:
         include:
@@ -41,7 +39,7 @@ jobs:
         run: |
           REPO=${{ github.event.repository.name }}
           VER=${TAG#v}
-          BIN=target/release/$BIN_NAME${{ matrix.bin_ext }}
+          BIN=target/release/svico${{ matrix.bin_ext }}
           ZIP=dist/$REPO-$VER-${{ matrix.platform }}.zip
 
           mkdir dist
