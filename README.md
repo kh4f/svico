@@ -6,7 +6,7 @@
 
 **Svico** /ˈsvaɪkoʊ/ is an SVG to ICO converter optimized for the **smallest lossless output**.
 
-It renders the SVG into PNG layers at each requested size, losslessly compresses them with [Oxipng](https://crates.io/crates/oxipng), and assembles them into a single `.ico` file.
+It renders an SVG into PNG layers at each requested size, losslessly compresses them with [Oxipng](https://crates.io/crates/oxipng), and assembles them into a single `.ico` file.
 
 ## 🕹️ CLI
 
