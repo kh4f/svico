@@ -11,7 +11,7 @@ documentation = "https://docs.rs/svico"
 readme = "README.md"
 keywords = ["ico", "favicon", "svg-to-ico", "ico-generator"]
 categories = ["command-line-utilities", "graphics"]
-include = ["src", "LICENSE"]
+include = ["src"]
 
 [dependencies]
 anyhow = "1"
