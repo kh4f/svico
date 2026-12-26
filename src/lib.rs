@@ -1,4 +1,4 @@
-use std::{fs, path::Path};
+use std::{fs, path::Path, time::Instant};
 
 use resvg::{tiny_skia, usvg};
 
@@ -21,6 +21,7 @@ pub fn convert(
         anyhow::bail!("size {size} is out of range 1..=256");
     }
 
+    let started = Instant::now();
     let svg_path = svg_path.as_ref();
     let ico_path = ico_path.as_ref();
 
@@ -42,9 +43,11 @@ pub fn convert(
     let png_layers = sizes
         .iter()
         .map(|&size| {
+            let layer_started = Instant::now();
             let png = render_to_png(&svg_tree, &svg_size, size)?;
+            let elapsed = layer_started.elapsed().as_millis();
             let label = format!("{size}×{size}");
-            println!("  - {label:<7}   {:>4} B", png.len());
+            println!("  - {label:<7}   {:>4} B   {:>4} ms", png.len(), elapsed);
             Ok::<_, anyhow::Error>((size, png))
         })
         .collect::<anyhow::Result<Vec<_>>>()?;
@@ -56,7 +59,12 @@ pub fn convert(
     }
 
     fs::write(ico_path, &ico)?;
-    println!("Done! '{}' is {} B", ico_path.display(), ico.len());
+    println!(
+        "Done! '{}' is {} B in {} ms",
+        ico_path.display(),
+        ico.len(),
+        started.elapsed().as_millis()
+    );
     Ok(())
 }
 
