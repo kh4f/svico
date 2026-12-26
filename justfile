@@ -3,4 +3,4 @@ lint:
 	cargo clippy -- -D warnings
 
 build:
-	cargo build --release
+	cargo b --release
