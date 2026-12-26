@@ -1,8 +1,8 @@
 # 🖼️ Svico
 
-<a href='https://crates.io/crates/svico'><img alt="version" src="https://img.shields.io/crates/v/svico.svg?style=flat-square&logo=rust&labelColor=EB5200&color=FFE4D6&label=crates.io"></a>&nbsp;
-<a href="https://crates.io/crates/svico"><img alt="downloads" src="https://img.shields.io/crates/d/svico.svg?style=flat-square&labelColor=EB5200&color=FFE4D6&label=%F0%9F%93%A5%20downloads"></a>&nbsp;
-<a href="https://docs.rs/svico"><img alt="docs" src="https://img.shields.io/docsrs/svico?style=flat-square&labelColor=EB5200&color=FFE4D6&label=%F0%9F%93%8B%20docs"></a>
+[![crates.io](https://img.shields.io/crates/v/svico.svg?style=flat-square&label=crates.io&logo=rust&labelColor=EB5200&color=FFE4D6)](https://crates.io/crates/svico)&nbsp;
+[![downloads](https://img.shields.io/crates/d/svico.svg?style=flat-square&label=%F0%9F%93%A5%20downloads&labelColor=EB5200&color=FFE4D6)](https://crates.io/crates/svico)&nbsp;
+[![docs](https://img.shields.io/docsrs/svico?style=flat-square&label=%F0%9F%93%8B%20docs&labelColor=EB5200&color=FFE4D6)](https://docs.rs/svico)
 
 **Svico** /ˈsvaɪkoʊ/ is an SVG to ICO converter optimized for the **smallest lossless output**.
 
