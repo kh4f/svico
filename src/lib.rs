@@ -43,7 +43,8 @@ pub fn convert(
         .iter()
         .map(|&size| {
             let png = render_to_png(&svg_tree, &svg_size, size)?;
-            println!("  - {size:>3}×{size:<3} {:>6}", fmt_bytes(png.len()));
+            let label = format!("{size}×{size}");
+            println!("  - {label:<7}   {:>4} B", png.len());
             Ok::<_, anyhow::Error>((size, png))
         })
         .collect::<anyhow::Result<Vec<_>>>()?;
@@ -55,7 +56,7 @@ pub fn convert(
     }
 
     fs::write(ico_path, &ico)?;
-    println!("Done! '{}' is {}", ico_path.display(), fmt_bytes(ico.len()));
+    println!("Done! '{}' is {} B", ico_path.display(), ico.len());
     Ok(())
 }
 
@@ -146,15 +147,6 @@ fn unpremultiply(data: &[u8]) -> Vec<u8> {
     }
 
     out
-}
-
-/// Formats a byte count as `B` or `KiB` (binary units, /1024).
-fn fmt_bytes(n: usize) -> String {
-    if n < 1024 {
-        format!("{n} B")
-    } else {
-        format!("{:.1} KiB", n as f32 / 1024.0)
-    }
 }
 
 #[cfg(test)]
