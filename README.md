@@ -1,10 +1,10 @@
 # 🖼️ Svico
 
-[![crates.io](https://img.shields.io/crates/v/svico.svg?style=flat-square&label=crates.io&logo=rust&labelColor=EB5200&color=FFE4D6)](https://crates.io/crates/svico)&nbsp;
-[![downloads](https://img.shields.io/crates/d/svico.svg?style=flat-square&label=%F0%9F%93%A5%20downloads&labelColor=EB5200&color=FFE4D6)](https://crates.io/crates/svico)&nbsp;
-[![docs](https://img.shields.io/docsrs/svico?style=flat-square&label=%F0%9F%93%8B%20docs&labelColor=EB5200&color=FFE4D6)](https://docs.rs/svico)
+[![crates.io](https://img.shields.io/crates/v/svico.svg?style=flat-square&label=crates.io&logo=rust&labelColor=F54900&color=FFE2DB)](https://crates.io/crates/svico)&nbsp;
+[![downloads](https://img.shields.io/crates/d/svico.svg?style=flat-square&label=%F0%9F%93%A5%20downloads&labelColor=F54900&color=FFE2DB)](https://crates.io/crates/svico)&nbsp;
+[![docs](https://img.shields.io/docsrs/svico?style=flat-square&label=%F0%9F%93%8B%20docs&labelColor=F54900&color=FFE2DB)](https://docs.rs/svico)
 
-**Svico** /ˈsvaɪkoʊ/ is an SVG to ICO converter optimized for the **smallest lossless output**.
+**Svico** /ˈsvaɪkoʊ/ is an **SVG-to-ICO converter** optimized for the **smallest lossless output**.
 
 It renders an SVG into PNG layers at each requested size, losslessly compresses them with [Oxipng](https://crates.io/crates/oxipng), and assembles them into a single `.ico` file.
 
