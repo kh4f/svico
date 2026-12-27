@@ -25,16 +25,7 @@ pub fn convert(
     let svg_path = svg_path.as_ref();
     let ico_path = ico_path.as_ref();
 
-    let sizes_list = sizes
-        .iter()
-        .map(|s| s.to_string())
-        .collect::<Vec<_>>()
-        .join(", ");
-    println!(
-        "Generating '{}' from '{}' with sizes: {sizes_list}",
-        ico_path.display(),
-        svg_path.display()
-    );
+    println!("{} -> {}", svg_path.display(), ico_path.display());
 
     let svg_data = fs::read(svg_path)?;
     let svg_tree = usvg::Tree::from_data(&svg_data, &usvg::Options::default())?;
@@ -60,8 +51,8 @@ pub fn convert(
 
     fs::write(ico_path, &ico)?;
     println!(
-        "Done! '{}' is {} B in {} ms",
-        ico_path.display(),
+        "  = {:<7}   {:>4} B   {:>4} ms",
+        "ico",
         ico.len(),
         started.elapsed().as_millis()
     );
