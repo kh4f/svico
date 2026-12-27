@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.0.0
+
+### ✨ Features
+- **Per-layer and total timings**: conversion now reports how long each PNG layer takes to render and compress, plus the total duration in milliseconds. [🡥](https://github.com/kh4f/svico/commit/19df719)
+
+### 🩹 Fixes
+- **Validated sizes in the library API**: `convert()` now rejects an empty size list or sizes outside `1..=256`, preventing invalid ICO output for library callers. [🡥](https://github.com/kh4f/svico/commit/f77ea1b)
+
+### 🎨 Style
+- **Simpler, aligned conversion log**: sizes are always shown in bytes, layer rows are right-aligned, the header shows `input -> output`, and the final summary is the `= ico` row. [🡥](https://github.com/kh4f/svico/commit/a9c7a68) [🡥](https://github.com/kh4f/svico/commit/0b99ad8)
+
+### 📋 Docs
+- **Documented `convert()` parameters**: rustdoc now covers `svg_path`, `ico_path`, `sizes`, and error conditions. [🡥](https://github.com/kh4f/svico/commit/dfe483b)
+
+**<sub>2026-12-27&ensp;•&ensp;[Diff](https://github.com/kh4f/svico/compare/v0.4.0...v1.0.0)</sub>**
+
 ## v0.4.0
 
 ### ✨ Features
